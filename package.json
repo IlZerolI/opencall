@@ -1,0 +1,34 @@
+{
+  "name": "opencall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OPENCALL — intelligent student opportunity discovery, eligibility and deadline platform.",
+  "workspaces": [
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "node --watch server/src/index.ts",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "start": "node server/src/index.ts",
+    "db:migrate": "node server/src/migrate.ts",
+    "db:seed": "node server/src/seed-cli.ts",
+    "db:reset": "node server/src/migrate.ts --reset",
+    "test": "node --test --test-concurrency=1 server/test/*.test.ts",
+    "test:web": "npm run test -w web",
+    "test:all": "npm test && npm run test:web",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w web"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

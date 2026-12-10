@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-*
+data/uploads/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+.freebuff/
+.vscode/
+.idea/
